@@ -29,11 +29,13 @@ scripts/dockerfiles/ubuntu-22.04-dependency.dockerfile .
 ### Worker
 ```
 cd $PRESTO_TOP/presto-native-execution
+make clean
 ```
+
 ```
 docker build -t "presto-worker:latest" \
   --build-arg BUILD_TYPE="Release" \
-  --build-arg DEPENDENCY_IMAGE="abevk2023/presto-native-dependency:latest" \
+  --build-arg DEPENDENCY_IMAGE="presto-native-dependency:latest" \
   --build-arg EXTRA_CMAKE_FLAGS="-DPRESTO_ENABLE_TESTING=OFF -DPRESTO_ENABLE_PARQUET=ON -DPRESTO_ENABLE_S3=ON" \
   --build-arg NUM_THREADS=2 \
   --build-arg BASE_IMAGE="ubuntu:22.04" \
