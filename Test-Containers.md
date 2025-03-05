@@ -20,6 +20,7 @@ docker build -t "presto-coordinator:latest" --build-arg "PRESTO_VERSION=0.292-SN
 ### Native Dependency
 ```
 cd $PRESTO_TOP/presto-native-execution
+make clean
 ```
 ```
 docker build -t presto-native-dependency:latest -f /
