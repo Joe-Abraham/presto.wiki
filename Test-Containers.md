@@ -23,8 +23,9 @@ cd $PRESTO_TOP/presto-native-execution
 make clean
 ```
 ```
-docker build -t presto-native-dependency:latest -f /
-scripts/dockerfiles/ubuntu-22.04-dependency.dockerfile .
+docker build -t presto-native-dependency:latest -f \
+scripts/dockerfiles/ubuntu-22.04-dependency.dockerfile . \
+--progress=plain
 ```
 
 ### Worker
@@ -41,7 +42,8 @@ docker build -t "presto-worker:latest" \
   --build-arg NUM_THREADS=2 \
   --build-arg BASE_IMAGE="ubuntu:22.04" \
   --build-arg OSNAME=ubuntu \
-  -f scripts/dockerfiles/prestissimo-runtime.dockerfile .
+  -f scripts/dockerfiles/prestissimo-runtime.dockerfile . \
+  --progress=plain
 ```
 
 ### Removing dangling images
