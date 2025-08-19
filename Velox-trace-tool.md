@@ -8,7 +8,7 @@ This document provides a step-by-step demonstration of how to enable and use que
 * [Tracing - blog post](https://velox-lib.io/blog/velox-query-tracing/)
 
 
-## Example Query
+# Example Query
 
 Suppose we want to trace the following aggregation query:
 ```sql
@@ -19,7 +19,7 @@ FROM orders
 GROUP BY DATE(orderdate);
 ```
 
-### Step 1: Obtain Fragment and Plan Node IDs
+## Step 1: Obtain Fragment and Plan Node IDs
 Run the query with EXPLAIN (TYPE DISTRIBUTED) to generate the detailed query plan. This plan provides the fragment IDs and plan node IDs that we need for tracing.
 
 ```sql
@@ -80,7 +80,7 @@ From this plan, we identify:
 * Fragment ID: 2
 * Plan Node ID: 298
 
-###  Step 2: Enable Query Tracing
+##  Step 2: Enable Query Tracing
 To trace execution at the chosen plan node, configure the following session properties in presto-cli:
 ```sql
 set session native_query_trace_enabled=true;
@@ -90,3 +90,21 @@ set session native_query_trace_dir='<root directory to store the tracing data>';
 set session native_query_trace_max_bytes=1000000;
 ```
 For detailed explanations of these properties, see [Config properties](https://facebookincubator.github.io/velox/configs.html#tracing)
+
+## Step 3 : Replay the traced query
+
+Copy the traced folder from the cloud to local or where you wnat to rerun the query. Refer [trace tool usage ](https://facebookincubator.github.io/velox/develop/debugging/tracing.html#query-trace-tool-usage)
+
+Open Clion - Modify `velox_query_replayer` and add program arguments, the folder should follow the [storage location](https://facebookincubator.github.io/velox/develop/debugging/tracing.html#storage-location)
+```
+--root_dir
+/Users/<User>/Developer/tracedQuery
+--function_prefix
+presto.default.
+--query_id
+20250819_054637_00023_7tru8
+--task_id
+20250819_054637_00023_7tru8.2.0.0.0
+--node_id
+298
+```
