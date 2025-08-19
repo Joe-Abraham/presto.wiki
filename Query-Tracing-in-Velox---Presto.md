@@ -1,5 +1,3 @@
-# Query Tracing in Velox / Presto
-
 This document provides a step-by-step demonstration of how to enable and use query tracing in Presto with Velox. Tracing is a powerful debugging tool that helps you capture and analyze execution details for specific fragments and plan nodes within a query.
 
 ### References
