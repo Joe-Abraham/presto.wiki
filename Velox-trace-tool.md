@@ -86,7 +86,7 @@ To trace execution at the chosen plan node, configure the following session prop
 set session native_query_trace_enabled=true;
 set session native_query_trace_node_id='298';
 set session native_query_trace_fragment_id='2';
-set session native_query_trace_dir='<root directory to store the tracing data>';
+set session native_query_trace_dir='/Users/joe/Developer/queryTrace';
 set session native_query_trace_max_bytes=1000000;
 ```
 For detailed explanations of these properties, see [Config properties](https://facebookincubator.github.io/velox/configs.html#tracing)
